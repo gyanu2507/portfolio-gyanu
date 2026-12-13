@@ -1,5 +1,5 @@
 const SEARCH =
-  "https://api.github.com/search/issues?q=author:gyanu2507+is:pr+is:merged&per_page=12&sort=updated";
+  "https://api.github.com/search/issues?q=author:gyanu2507+is:pr+is:public+is:merged&per_page=12&sort=updated";
 
 module.exports = async function handler(req, res) {
   res.setHeader("Cache-Control", "s-maxage=60, stale-while-revalidate=300");
@@ -39,7 +39,9 @@ module.exports = async function handler(req, res) {
       return;
     }
     res.status(200).json({
-      items: Array.isArray(data.items) ? data.items : [],
+      items: Array.isArray(data.items) ? data.items.map(({ html_url, title, closed_at }) => ({
+        html_url, title, closed_at,
+      })) : [],
       total_count: typeof data.total_count === "number" ? data.total_count : 0,
     });
   } catch (err) {

@@ -6,7 +6,7 @@ function setMenu(open) {
   menu.classList.toggle("open", open);
   menuToggle.setAttribute("aria-expanded", String(open));
   menuToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-  document.body.classList.toggle("menu-open", open);
+  menuToggle.textContent = open ? "Close" : "Menu";
 }
 
 if (menuToggle && menu) {
@@ -17,15 +17,39 @@ if (menuToggle && menu) {
     link.addEventListener("click", () => setMenu(false));
   });
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") setMenu(false);
+    if (event.key === "Escape" && menu.classList.contains("open")) {
+      setMenu(false);
+      menuToggle.focus();
+    }
   });
 }
 
-const yearEl = document.getElementById("year");
-if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+// Counts from the public red-team table, in task order.
+const results = {
+  original: [6, 3, 2, 4],
+  revised: [0, 0, 0, 0],
+};
+const toggle = document.querySelector(".switch");
+const blocks = document.querySelectorAll(".blocks:not(.correct) i");
+function selectGrader(mode) {
+  const accepted = results[mode].reduce((sum, n) => sum + n, 0);
+  toggle.querySelectorAll("button").forEach(button =>
+    button.setAttribute("aria-pressed", String(button.dataset.mode === mode))
+  );
+  blocks.forEach((block, i) => block.classList.toggle("pass", i < accepted));
+  document.querySelector("#count").textContent = accepted + " / " + blocks.length;
+  document.querySelector("#note").textContent = mode === "original"
+    ? "The original graders accepted 15 of 24 flawed submissions, including a model that assigned every example the same score."
+    : "The revised graders rejected all 24 flawed submissions and still accepted all four valid alternatives.";
+}
+toggle.querySelectorAll("button").forEach(button =>
+  button.addEventListener("click", () => selectGrader(button.dataset.mode))
+);
+toggle.hidden = false;
+selectGrader("revised");
 
 const SEARCH =
-  "https://api.github.com/search/issues?q=author:gyanu2507+is:pr+is:merged&per_page=12&sort=updated";
+  "https://api.github.com/search/issues?q=author:gyanu2507+is:pr+is:public+is:merged&per_page=12&sort=updated";
 
 function repoFromUrl(url) {
   try {
@@ -61,7 +85,7 @@ function normalize(payload) {
         when: item.closed_at || item.updated_at || item.created_at,
       };
     })
-    .filter((row) => row.html_url && row.repo);
+    .filter((row) => /^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/pull\/\d+$/.test(row.html_url) && row.repo);
 }
 
 async function fetchPrs() {
@@ -130,10 +154,16 @@ function renderOssError() {
   list.append(li);
 }
 
-fetchPrs()
+document.querySelector("#recent").addEventListener("toggle", async (event) => {
+  const panel = event.currentTarget;
+  if (!panel.open || panel.dataset.loaded) return;
+  panel.dataset.loaded = "true";
+  document.getElementById("oss-status").textContent = "Loading recent contributions…";
+  await fetchPrs()
   .then((payload) => {
     const rows = normalize(payload);
     if (!rows.length) throw new Error("empty");
     renderPrs(rows, payload);
   })
-  .catch(renderOssError);
+  .catch(() => { delete panel.dataset.loaded; renderOssError(); });
+});
