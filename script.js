@@ -24,30 +24,6 @@ if (menuToggle && menu) {
   });
 }
 
-// Counts from the public red-team table, in task order.
-const results = {
-  original: [6, 3, 2, 4],
-  revised: [0, 0, 0, 0],
-};
-const toggle = document.querySelector(".switch");
-const blocks = document.querySelectorAll(".blocks:not(.correct) i");
-function selectGrader(mode) {
-  const accepted = results[mode].reduce((sum, n) => sum + n, 0);
-  toggle.querySelectorAll("button").forEach(button =>
-    button.setAttribute("aria-pressed", String(button.dataset.mode === mode))
-  );
-  blocks.forEach((block, i) => block.classList.toggle("pass", i < accepted));
-  document.querySelector("#count").textContent = accepted + " / " + blocks.length;
-  document.querySelector("#note").textContent = mode === "original"
-    ? "The original graders accepted 15 of 24 flawed submissions, including a model that assigned every example the same score."
-    : "The revised graders rejected all 24 flawed submissions and still accepted all four valid alternatives.";
-}
-toggle.querySelectorAll("button").forEach(button =>
-  button.addEventListener("click", () => selectGrader(button.dataset.mode))
-);
-toggle.hidden = false;
-selectGrader("revised");
-
 const SEARCH =
   "https://api.github.com/search/issues?q=author:gyanu2507+is:pr+is:public+is:merged&per_page=12&sort=updated";
 

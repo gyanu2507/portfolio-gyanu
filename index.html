@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Gyanu Mayank builds Python backends for AI agents at Accenture. Explore agent evaluation benchmarks, citation checks and open-source fixes." />
+  <meta name="description" content="Gyanu Mayank builds Python backends for AI agents at Accenture. Explore AI engineering projects, backend systems and open-source contributions." />
   <meta name="theme-color" content="#09090b" />
   <meta property="og:title" content="Gyanu Mayank — Generative AI Engineer" />
-  <meta property="og:description" content="Gyanu Mayank builds Python backends for AI agents at Accenture. Explore agent evaluation benchmarks, citation checks and open-source fixes." />
+  <meta property="og:description" content="Gyanu Mayank builds Python backends for AI agents at Accenture. Explore AI engineering projects, backend systems and open-source contributions." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://portfolio-gyanu.vercel.app/" />
   <meta property="og:image" content="https://portfolio-gyanu.vercel.app/Gyanu.jpg" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="Gyanu Mayank — Generative AI Engineer" />
-  <meta name="twitter:description" content="Gyanu Mayank builds Python backends for AI agents at Accenture. Explore agent evaluation benchmarks, citation checks and open-source fixes." />
+  <meta name="twitter:description" content="Gyanu Mayank builds Python backends for AI agents at Accenture. Explore AI engineering projects, backend systems and open-source contributions." />
   <link rel="canonical" href="https://portfolio-gyanu.vercel.app/" />
   <title>Gyanu Mayank — Generative AI Engineer</title>
   <script type="application/ld+json">
@@ -37,8 +37,8 @@
   }
   </script>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2309090b'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='16' font-family='system-ui' font-weight='700' fill='%23fafafa'%3EG%3C/text%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="styles.css?v=3" />
-  <script src="script.js?v=3" defer></script>
+  <link rel="stylesheet" href="styles.css?v=4" />
+  <script src="script.js?v=4" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#top">Skip to content</a>
@@ -66,45 +66,28 @@
           <div><strong>Generative AI Engineer</strong><br>Accenture · Pune, India</div>
         </div>
         <h1 id="name">Gyanu Mayank<span>.</span></h1>
-        <p class="lead">I build Python backends for AI agents and design tests that catch shortcuts.</p>
-        <p>At Accenture, I work on how agents share context, call tools and recover when something fails.</p>
+        <p class="lead">I build AI agents and the Python services behind them.</p>
+        <p>At Accenture, I work on how agents share context, call tools and recover from failures.</p>
         <div class="actions">
           <a class="btn" href="#projects">Explore projects <span aria-hidden="true">↓</span></a>
           <a class="external" href="https://github.com/gyanu2507">GitHub</a><a class="external" href="https://www.linkedin.com/in/gyanumayank/">LinkedIn</a>
         </div>
       </div>
-      <figure class="demo" aria-labelledby="demo-title">
-        <figcaption>
-          <span class="label">Agent Evaluation Suite</span>
-          <h2 id="demo-title">Can a wrong answer pass?</h2>
-          <p>I tested four tasks with 24 flawed submissions and four valid alternatives.</p>
-        </figcaption>
-        <div class="switch" role="group" aria-label="Compare grader versions" hidden>
-          <button data-mode="original" aria-pressed="false">Original graders</button>
-          <button data-mode="revised" aria-pressed="true">Revised graders</button>
-        </div>
-        <div class="test-row"><span>Flawed submissions accepted</span><strong id="count">0 / 24</strong></div>
-        <div class="blocks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        <div class="test-row"><span>Valid alternatives accepted</span><strong>4 / 4</strong></div>
-        <div class="blocks correct" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-        <p class="note" id="note" aria-live="polite">The revised graders rejected all 24 flawed submissions. The original graders accepted 15.</p>
-        <a class="external" href="https://github.com/gyanu2507/agent-eval-suite#quick-start">Reproduce the results</a>
-      </figure>
     </section>
     <section id="projects" class="section">
       <h2>Selected projects</h2>
       <div class="projects">
         <article>
-          <p class="label">Evaluation · Python</p>
-          <h3>Agent Evaluation Suite</h3>
-          <p>One grader passed a model that gave every example the same score. I required a minimum ranking score (AUROC) and tested on a second, hidden dataset to catch shortcuts.</p>
-          <div class="links"><a href="https://github.com/gyanu2507/agent-eval-suite">Code</a><a href="https://github.com/gyanu2507/agent-eval-suite/blob/main/docs/tech-report.md">Report &amp; corrections</a><a href="https://doi.org/10.5281/zenodo.23829461">DOI</a></div>
-        </article>
-        <article>
           <p class="label">Developer tools · Python, MCP</p>
           <h3>Brief Desk</h3>
           <p>A research assistant for GitHub activity and release notes. Across 48 synthetic drafts, I improved detection of fabricated citations from 10/32 to 32/32, with no false positives among 144 valid citations.</p>
           <div class="links"><a href="https://brief-desk-psi.vercel.app/">Live demo</a><a href="https://github.com/gyanu2507/brief-desk">Code &amp; evaluation</a></div>
+        </article>
+        <article>
+          <p class="label">Evaluation · Python</p>
+          <h3>Agent Evaluation Suite</h3>
+          <p>A set of four Python benchmarks that test whether an agent solves a task or exploits a shortcut in the grading rules.</p>
+          <div class="links"><a href="https://github.com/gyanu2507/agent-eval-suite">Code</a><a href="https://github.com/gyanu2507/agent-eval-suite/blob/main/docs/tech-report.md">Report &amp; corrections</a><a href="https://doi.org/10.5281/zenodo.23829461">DOI</a></div>
         </article>
         <article>
           <p class="label">Research · In progress</p>
