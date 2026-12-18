@@ -150,7 +150,6 @@ document.querySelector("#recent").addEventListener("toggle", async (event) => {
   const trace = document.getElementById("trace");
   const state = document.getElementById("console-state");
   const buttons = document.getElementById("tool-buttons");
-  const copy = document.getElementById("copy-cmd");
   if (!box || !trace || !state || !buttons) return;
 
   const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -253,15 +252,16 @@ document.querySelector("#recent").addEventListener("toggle", async (event) => {
     play();
   }
 
-  if (copy) {
-    copy.addEventListener("click", async () => {
+  document.querySelectorAll(".install .copy").forEach((button) => {
+    button.addEventListener("click", async () => {
+      const text = button.previousElementSibling.textContent;
       try {
-        await navigator.clipboard.writeText(document.getElementById("install-cmd").textContent);
-        copy.textContent = "Copied";
+        await navigator.clipboard.writeText(text);
+        button.textContent = "Copied";
       } catch {
-        copy.textContent = "Select and copy";
+        button.textContent = "Select and copy";
       }
-      setTimeout(() => (copy.textContent = "Copy"), 1800);
+      setTimeout(() => (button.textContent = "Copy"), 1800);
     });
-  }
+  });
 })();

@@ -38,8 +38,8 @@
   }
   </script>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2309090b'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='16' font-family='system-ui' font-weight='700' fill='%23fafafa'%3EG%3C/text%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="styles.css?v=5" />
-  <script src="script.js?v=5" defer></script>
+  <link rel="stylesheet" href="styles.css?v=6" />
+  <script src="script.js?v=6" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#top">Skip to content</a>
@@ -138,10 +138,17 @@
       <h2>For agents</h2>
       <div>
         <p>This site is also an MCP server. Point any MCP client at it and it can read my projects, experience and open-source work as tools. No model runs on my side, and the only outside call is GitHub's public API.</p>
-        <div class="install">
-          <code id="install-cmd">claude mcp add --transport http gyanu https://portfolio-gyanu.vercel.app/api/mcp</code>
-          <button type="button" id="copy-cmd">Copy</button>
+        <div class="install-links">
+          <a class="btn" href="cursor://anysphere.cursor-deeplink/mcp/install?name=gyanu&amp;config=eyJ1cmwiOiJodHRwczovL3BvcnRmb2xpby1neWFudS52ZXJjZWwuYXBwL2FwaS9tY3AifQ%3D%3D">Add to Cursor</a>
+          <a class="btn" href="vscode:mcp/install?%7B%22name%22%3A%22gyanu%22%2C%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fportfolio-gyanu.vercel.app%2Fapi%2Fmcp%22%7D">Add to VS Code</a>
         </div>
+        <dl class="install">
+          <dt>Any agent</dt><dd><code>npx add-mcp https://portfolio-gyanu.vercel.app/api/mcp --name gyanu</code><button type="button" class="copy">Copy</button></dd>
+          <dt>Claude Code</dt><dd><code>claude mcp add --transport http gyanu https://portfolio-gyanu.vercel.app/api/mcp</code><button type="button" class="copy">Copy</button></dd>
+          <dt>Codex</dt><dd><code>codex mcp add gyanu --url https://portfolio-gyanu.vercel.app/api/mcp</code><button type="button" class="copy">Copy</button></dd>
+          <dt>URL</dt><dd><code>https://portfolio-gyanu.vercel.app/api/mcp</code><button type="button" class="copy">Copy</button></dd>
+        </dl>
+        <p class="install-note"><code>add-mcp</code> finds the agents on your machine (Claude Code, Codex, Cursor, VS Code and more) and adds the server to each. For Claude.ai or ChatGPT, paste the URL as a custom connector.</p>
         <div class="links"><a href="/llms.txt">llms.txt</a><a href="https://modelcontextprotocol.io/">What is MCP</a></div>
         <div class="console" id="console">
           <div class="console-head"><span>Live session with <code>/api/mcp</code></span><span id="console-state" role="status">Waiting</span></div>

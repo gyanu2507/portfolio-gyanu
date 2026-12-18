@@ -7,8 +7,10 @@ The projects, selected fixes and contact links are static HTML. Expanding the re
 The site is also a read-only MCP server at `/api/mcp` (Streamable HTTP, stateless, POST only). Its tools return the facts in `lib/profile.json` plus live merged pull requests from GitHub, cached for five minutes. No model runs anywhere. The "For agents" section plays a real session with that endpoint when it scrolls into view, and `llms.txt` describes the site for agents.
 
 ```bash
-claude mcp add --transport http gyanu https://portfolio-gyanu.vercel.app/api/mcp
+npx add-mcp https://portfolio-gyanu.vercel.app/api/mcp --name gyanu
 ```
+
+The page also has one-click install links for Cursor and VS Code, and the Claude Code and Codex commands.
 
 `lib/profile.json` repeats what the page says, so update both together. Run the endpoint tests with `node --test test/` (Node 20 or later).
 
