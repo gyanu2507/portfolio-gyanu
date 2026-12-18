@@ -6,6 +6,8 @@ The projects, selected fixes and contact links are static HTML. Expanding the re
 
 The site is also a read-only MCP server at `/api/mcp` (Streamable HTTP, stateless, POST only). Its tools return the facts in `lib/profile.json` plus live merged pull requests from GitHub, cached for five minutes. No model runs anywhere. The "For agents" section plays a real session with that endpoint when it scrolls into view, and `llms.txt` describes the site for agents.
 
+The server is listed in the official MCP Registry as `io.github.gyanu2507/portfolio`. The listing comes from `server.json`. To update it, bump `version` there and run the `publish-mcp` workflow by hand. It signs in with GitHub's OIDC token, so it needs no secrets.
+
 ```bash
 npx add-mcp https://portfolio-gyanu.vercel.app/api/mcp --name gyanu
 ```
