@@ -2,7 +2,7 @@
 
 > Generative AI Engineer at Accenture in Pune, India. Builds AI agents and the Python services behind them, and studies how agents are graded.
 
-This site is also a read-only MCP server at https://portfolio-gyanu.vercel.app/api/mcp (Streamable HTTP, POST only, no auth). Its tools return the same facts as the page: get_profile, list_projects, get_project, get_experience, list_open_source_fixes and list_merged_prs (live from GitHub). Add it to every agent on a machine (Claude Code, Codex, Cursor, VS Code and more):
+This site is also a read-only MCP server at https://portfolio-gyanu.vercel.app/api/mcp (Streamable HTTP, POST only, no auth). Its tools return the same facts as the page: get_profile, list_projects, get_project, get_experience, list_open_source_fixes and list_merged_prs (live from GitHub). It is listed in the official MCP Registry as io.github.gyanu2507/portfolio. Add it to every agent on a machine (Claude Code, Codex, Cursor, VS Code and more):
 
     npx add-mcp https://portfolio-gyanu.vercel.app/api/mcp --name gyanu
 
