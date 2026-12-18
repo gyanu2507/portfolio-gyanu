@@ -42,7 +42,7 @@
       "summary": "A set of four Python benchmarks that test whether an agent solves a task or exploits a shortcut in the grading rules.",
       "links": {
         "code": "https://github.com/gyanu2507/agent-eval-suite",
-        "report": "https://github.com/gyanu2507/agent-eval-suite/blob/main/docs/tech-report.md",
+        "paper": "https://github.com/gyanu2507/agent-eval-suite/blob/main/docs/paper/main.pdf",
         "doi": "https://doi.org/10.5281/zenodo.23829461"
       }
     },

@@ -14,7 +14,7 @@ Or to one client:
 ## Projects
 
 - [Brief Desk](https://github.com/gyanu2507/brief-desk): research assistant for GitHub activity and release notes. Fabricated-citation detection went from 10/32 to 32/32 across 48 synthetic drafts, with no false positives among 144 valid citations. [Live demo](https://brief-desk-psi.vercel.app/)
-- [Agent Evaluation Suite](https://github.com/gyanu2507/agent-eval-suite): four Python benchmarks that test whether an agent solves a task or exploits a shortcut in the grading rules. [DOI](https://doi.org/10.5281/zenodo.23829461)
+- [Agent Evaluation Suite](https://github.com/gyanu2507/agent-eval-suite): four Python benchmarks that test whether an agent solves a task or exploits a shortcut in the grading rules. [Paper](https://github.com/gyanu2507/agent-eval-suite/blob/main/docs/paper/main.pdf) · [DOI](https://doi.org/10.5281/zenodo.23829461)
 - [Agent Grading Channels](https://github.com/gyanu2507/agent-grading-channels): in-progress study of how coding agents learn what a grader rewards.
 
 ## Open source
