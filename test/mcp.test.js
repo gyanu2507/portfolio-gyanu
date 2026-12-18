@@ -83,6 +83,7 @@ test("get_profile and get_experience return public facts", async () => {
   const profile = toolText(await call({ body: rpc("tools/call", { name: "get_profile", arguments: {} }) }));
   assert.equal(profile.name, "Gyanu Mayank");
   assert.equal(profile.contact.email, "gyanumayank0@gmail.com");
+  assert.equal(profile.contact.phone, "+91 79923 70360");
   const work = toolText(await call({ body: rpc("tools/call", { name: "get_experience", arguments: {} }) }));
   assert.equal(work.current.employer, "Accenture");
   assert.ok(work.current.highlights.length >= 4);

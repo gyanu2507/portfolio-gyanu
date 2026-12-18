@@ -66,6 +66,7 @@ details p{margin-top:14px}
 .fixes .external,#oss-list time{font:14px var(--mono);white-space:nowrap}
 #oss-list li{grid-template-columns:205px 1fr auto;font-size:14px;overflow-wrap:anywhere}
 #oss-status{font-size:14px}
+.phone{display:block;margin-top:8px;font:15px var(--mono);text-decoration:none}
 .email{display:inline-block;color:var(--accent);margin-top:16px;font-size:clamp(1rem,2.2vw,1.5rem);overflow-wrap:anywhere}
 footer.section{padding-bottom:80px}
 @media(max-width:940px){
