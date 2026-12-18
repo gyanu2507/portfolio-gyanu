@@ -1,0 +1,42 @@
+# Weekly check that the live MCP endpoint still answers. GitHub emails the
+# repo owner when a scheduled run fails.
+name: smoke-mcp
+
+on:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    env:
+      URL: https://portfolio-gyanu.vercel.app/api/mcp
+    steps:
+      - name: initialize
+        run: |
+          curl -fsS --retry 3 --retry-all-errors -m 30 -X POST "$URL" \
+            -H 'content-type: application/json' -H 'accept: application/json, text/event-stream' \
+            -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"smoke","version":"1"}}}' \
+            | tee init.json
+          grep -q '"serverInfo"' init.json
+
+      - name: tools/list has all six tools
+        run: |
+          curl -fsS --retry 3 --retry-all-errors -m 30 -X POST "$URL" \
+            -H 'content-type: application/json' -H 'accept: application/json, text/event-stream' \
+            -d '{"jsonrpc":"2.0","id":2,"method":"tools/list"}' > tools.json
+          for t in get_profile list_projects get_project get_experience list_open_source_fixes list_merged_prs; do
+            grep -q "\"$t\"" tools.json || { echo "missing tool $t"; exit 1; }
+          done
+
+      - name: list_merged_prs returns live data
+        run: |
+          curl -fsS --retry 3 --retry-all-errors -m 60 -X POST "$URL" \
+            -H 'content-type: application/json' -H 'accept: application/json, text/event-stream' \
+            -d '{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"list_merged_prs","arguments":{}}}' > prs.json
+          grep -q 'github.com' prs.json
+          if grep -q '"isError":true' prs.json; then cat prs.json; exit 1; fi
