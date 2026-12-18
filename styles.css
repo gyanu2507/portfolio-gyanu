@@ -99,3 +99,23 @@ footer.section{padding-bottom:80px}
  h1{font-size:12.4vw}
 }
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.install{display:flex;align-items:center;gap:12px;margin-top:20px;border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:#10161d}
+.install code{flex:1;font:13px/1.5 var(--mono);color:var(--fg);overflow-wrap:anywhere}
+.install button,.tool-buttons button{background:none;border:1px solid #465260;border-radius:6px;padding:4px 10px;font-size:13px}
+.install button:hover,.tool-buttons button:hover{border-color:var(--accent);color:var(--accent)}
+.console{margin-top:24px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.console-head{display:flex;justify-content:space-between;gap:12px;padding:10px 14px;border-bottom:1px solid var(--line);font:13px var(--mono)}
+.console-head code{color:var(--fg)}
+#console-state{color:var(--accent)}
+.tool-buttons{display:flex;flex-wrap:wrap;gap:8px;padding:12px 14px 0}
+.tool-buttons button{font-family:var(--mono)}
+.tool-buttons:empty{display:none}
+.trace{list-style:none;margin:0;padding:6px 14px 14px;max-height:460px;overflow:auto}
+.trace li{border-bottom:1px solid var(--line);padding:10px 0}
+.trace li:last-child{border-bottom:0}
+.msg+.msg{margin-top:8px}
+.msg .tag{font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.06em}
+.msg.out .tag{color:#9fb3c8}
+.msg.in .tag{color:var(--accent)}
+.msg pre{margin:4px 0 0;font:12px/1.5 var(--mono);color:var(--text);white-space:pre-wrap;overflow-wrap:anywhere;max-height:220px;overflow:auto}
+@media(max-width:780px){.install{flex-direction:column;align-items:stretch}}

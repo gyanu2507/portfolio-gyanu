@@ -143,3 +143,125 @@ document.querySelector("#recent").addEventListener("toggle", async (event) => {
   })
   .catch(() => { delete panel.dataset.loaded; renderOssError(); });
 });
+
+// "For agents" console: a real MCP session with /api/mcp, played once when it scrolls into view.
+(() => {
+  const box = document.getElementById("console");
+  const trace = document.getElementById("trace");
+  const state = document.getElementById("console-state");
+  const buttons = document.getElementById("tool-buttons");
+  const copy = document.getElementById("copy-cmd");
+  if (!box || !trace || !state || !buttons) return;
+
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const pause = (ms) => (still ? Promise.resolve() : new Promise((r) => setTimeout(r, ms)));
+  const SAMPLE_ARGS = { get_project: { id: "brief-desk" }, list_merged_prs: { limit: 5 } };
+  let nextId = 1;
+  let busy = false;
+
+  function block(direction, text) {
+    const wrap = document.createElement("div");
+    wrap.className = `msg ${direction}`;
+    const tag = document.createElement("span");
+    tag.className = "tag";
+    tag.textContent = direction === "out" ? "→ request" : "← response";
+    const pre = document.createElement("pre");
+    pre.textContent = text;
+    wrap.append(tag, pre);
+    return wrap;
+  }
+
+  async function send(message) {
+    const li = document.createElement("li");
+    li.append(block("out", JSON.stringify(message, null, 2)));
+    trace.append(li);
+    while (trace.children.length > 8) trace.firstElementChild.remove();
+    trace.scrollTo({ top: trace.scrollHeight, behavior: still ? "auto" : "smooth" });
+    await pause(450);
+    let shown;
+    let body = null;
+    try {
+      const res = await fetch("/api/mcp", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json, text/event-stream", "Mcp-Protocol-Version": "2025-06-18" },
+        body: JSON.stringify(message),
+      });
+      if (res.status === 202) shown = "202 Accepted (notification, no body)";
+      else {
+        body = await res.json();
+        shown = JSON.stringify(body, null, 2);
+      }
+    } catch (err) {
+      shown = "The server is not reachable from here. On a local file, run the site on Vercel or the dev server.";
+    }
+    li.append(block("in", shown));
+    trace.scrollTo({ top: li.offsetTop - trace.offsetTop, behavior: still ? "auto" : "smooth" });
+    return body;
+  }
+
+  const request = (method, params) => ({ jsonrpc: "2.0", id: nextId++, method, ...(params ? { params } : {}) });
+
+  function addButtons(tools) {
+    buttons.replaceChildren();
+    tools.forEach((tool) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = tool.name;
+      b.title = tool.description || "";
+      b.addEventListener("click", async () => {
+        if (busy) return;
+        busy = true;
+        state.textContent = `Calling ${tool.name}`;
+        await send(request("tools/call", { name: tool.name, arguments: SAMPLE_ARGS[tool.name] || {} }));
+        state.textContent = "Connected";
+        busy = false;
+      });
+      buttons.append(b);
+    });
+  }
+
+  async function play() {
+    busy = true;
+    state.textContent = "Connecting";
+    const init = await send(request("initialize", { protocolVersion: "2025-06-18", capabilities: {}, clientInfo: { name: "portfolio-console", version: "1.0.0" } }));
+    if (!init || !init.result) {
+      state.textContent = "Offline";
+      busy = false;
+      return;
+    }
+    await pause(350);
+    await send({ jsonrpc: "2.0", method: "notifications/initialized" });
+    await pause(350);
+    const listed = await send(request("tools/list"));
+    await pause(350);
+    state.textContent = "Calling list_projects";
+    await send(request("tools/call", { name: "list_projects", arguments: {} }));
+    if (listed && listed.result) addButtons(listed.result.tools);
+    state.textContent = "Connected · try a tool";
+    busy = false;
+  }
+
+  if ("IntersectionObserver" in window) {
+    const seen = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) {
+        seen.disconnect();
+        play();
+      }
+    }, { threshold: 0.25 });
+    seen.observe(box);
+  } else {
+    play();
+  }
+
+  if (copy) {
+    copy.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(document.getElementById("install-cmd").textContent);
+        copy.textContent = "Copied";
+      } catch {
+        copy.textContent = "Select and copy";
+      }
+      setTimeout(() => (copy.textContent = "Copy"), 1800);
+    });
+  }
+})();

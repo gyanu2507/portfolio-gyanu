@@ -4,4 +4,12 @@
 
 The projects, selected fixes and contact links are static HTML. Expanding the recent contributions list loads public merged pull requests through Vercel's cached `/api/prs` endpoint, with a direct GitHub fallback.
 
+The site is also a read-only MCP server at `/api/mcp` (Streamable HTTP, stateless, POST only). Its tools return the facts in `lib/profile.json` plus live merged pull requests from GitHub, cached for five minutes. No model runs anywhere. The "For agents" section plays a real session with that endpoint when it scrolls into view, and `llms.txt` describes the site for agents.
+
+```bash
+claude mcp add --transport http gyanu https://portfolio-gyanu.vercel.app/api/mcp
+```
+
+`lib/profile.json` repeats what the page says, so update both together. Run the endpoint tests with `node --test test/` (Node 20 or later).
+
 Open `index.html` or serve the folder with `python3 -m http.server`. No build step is required. The Vercel endpoint optionally reads a server-side `GITHUB_TOKEN` for rate limits.

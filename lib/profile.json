@@ -1,0 +1,88 @@
+{
+  "profile": {
+    "name": "Gyanu Mayank",
+    "role": "Generative AI Engineer",
+    "employer": "Accenture",
+    "location": "Pune, India",
+    "summary": "I build AI agents and the Python services behind them. At Accenture, I work on how agents share context, call tools and recover from failures.",
+    "interests": "Applied AI, research engineering and backend roles, especially on teams building and evaluating agents.",
+    "education": "B.Tech in computer science and engineering, NIT Patna, 2024, CGPA 8.25/10.",
+    "competitive_programming": [
+      "1,000+ problems on LeetCode (Knight)",
+      "Specialist on Codeforces",
+      "Four stars on CodeChef",
+      "Google Kick Start 2022 Round H, global rank 1,264",
+      "Scaler HACKX 2021, 44th of 15,500",
+      "TechGig Code Gladiators 2023, finalist"
+    ],
+    "contact": {
+      "email": "gyanumayank0@gmail.com",
+      "github": "https://github.com/gyanu2507",
+      "linkedin": "https://www.linkedin.com/in/gyanumayank/",
+      "resume": "https://drive.google.com/file/d/1D1tAjmjygzUGmp8WOuXE2VUa7jYkHDkw/view?usp=sharing",
+      "website": "https://portfolio-gyanu.vercel.app/"
+    }
+  },
+  "projects": [
+    {
+      "id": "brief-desk",
+      "name": "Brief Desk",
+      "area": "Developer tools · Python, MCP",
+      "summary": "A research assistant for GitHub activity and release notes. Across 48 synthetic drafts, I improved detection of fabricated citations from 10/32 to 32/32, with no false positives among 144 valid citations.",
+      "links": {
+        "demo": "https://brief-desk-psi.vercel.app/",
+        "code": "https://github.com/gyanu2507/brief-desk"
+      }
+    },
+    {
+      "id": "agent-eval-suite",
+      "name": "Agent Evaluation Suite",
+      "area": "Evaluation · Python",
+      "summary": "A set of four Python benchmarks that test whether an agent solves a task or exploits a shortcut in the grading rules.",
+      "links": {
+        "code": "https://github.com/gyanu2507/agent-eval-suite",
+        "report": "https://github.com/gyanu2507/agent-eval-suite/blob/main/docs/tech-report.md",
+        "doi": "https://doi.org/10.5281/zenodo.23829461"
+      }
+    },
+    {
+      "id": "agent-grading-channels",
+      "name": "Agent Grading Channels",
+      "area": "Research · In progress",
+      "summary": "How do coding agents learn what a grader rewards? I'm studying 579 recorded defects across six task-building workflows, including cases where an agent can infer a scoring rule.",
+      "links": {
+        "study": "https://github.com/gyanu2507/agent-grading-channels",
+        "codebook": "https://github.com/gyanu2507/agent-grading-channels/blob/main/coding/codebook.md"
+      }
+    }
+  ],
+  "more_projects": [
+    { "name": "Workspace Brief", "url": "https://github.com/gyanu2507/workspace-brief" },
+    { "name": "Advanced RAG", "url": "https://github.com/gyanu2507/advanced-rag" }
+  ],
+  "experience": {
+    "current": {
+      "employer": "Accenture",
+      "title": "Generative AI Engineer",
+      "dates": "June 2024 to present",
+      "highlights": [
+        "Designed a planner and executor in Microsoft Agent Framework to route tasks across specialized agents, coordinate tool calls and recover from failures.",
+        "Fixed context loss after roughly 25 to 30 turns by saving task state, summarizing prior turns and validating each agent handoff.",
+        "Cut model comparison latency by over 50% by running requests concurrently in Python. An LLM judge ranks the responses to the same prompt.",
+        "Worked with backend engineers to automate deployment of 15+ models across Azure, AWS and Google Cloud. Each provider had its own integration in the shared playground."
+      ]
+    },
+    "earlier": [
+      { "employer": "Sanity Technologies", "dates": "Jan to May 2024", "summary": "Improved Python REST API response times and resolved production bugs in internal tools." },
+      { "employer": "Bosscoder Academy", "dates": "Jan 2023 to May 2024", "summary": "Wrote 200+ articles on algorithms and machine learning, ran coding contests and mentored students." },
+      { "employer": "TechCurators and iMocha", "dates": "Sep 2022 to Jan 2024", "summary": "Wrote and reviewed 400+ coding problems and test suites for technical hiring assessments." },
+      { "employer": "Trustedwear Tech", "dates": "May to Jul 2023", "summary": "Trained audio classifiers for panic, happiness and neutral speech and analyzed predictions across Whisper layers." }
+    ]
+  },
+  "open_source_fixes": [
+    { "project": "MLX-LM", "url": "https://github.com/ml-explore/mlx-lm/pull/1837", "summary": "Fixed a memory leak during model swaps and made the health check detect a failed generation thread." },
+    { "project": "Celery", "url": "https://github.com/celery/celery/pull/10752", "summary": "Preserved a successful task result when a worker crashed after saving it." },
+    { "project": "AG-UI", "url": "https://github.com/ag-ui-protocol/ag-ui/pull/2715", "summary": "Restored missing tool-call events when a suspended tool resumed." },
+    { "project": "asyncpg", "url": "https://github.com/MagicStack/asyncpg/pull/1361", "summary": "Kept database connection shutdown within its timeout while cancellation was pending." }
+  ]
+}

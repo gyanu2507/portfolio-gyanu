@@ -5,16 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Gyanu Mayank builds Python backends for AI agents at Accenture. Explore AI engineering projects, backend systems and open-source contributions." />
   <meta name="theme-color" content="#09090b" />
-  <meta property="og:title" content="Gyanu Mayank — Generative AI Engineer" />
+  <meta property="og:title" content="Gyanu Mayank, Generative AI Engineer" />
   <meta property="og:description" content="Gyanu Mayank builds Python backends for AI agents at Accenture. Explore AI engineering projects, backend systems and open-source contributions." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://portfolio-gyanu.vercel.app/" />
   <meta property="og:image" content="https://portfolio-gyanu.vercel.app/Gyanu.jpg" />
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Gyanu Mayank — Generative AI Engineer" />
+  <meta name="twitter:title" content="Gyanu Mayank, Generative AI Engineer" />
   <meta name="twitter:description" content="Gyanu Mayank builds Python backends for AI agents at Accenture. Explore AI engineering projects, backend systems and open-source contributions." />
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
   <link rel="canonical" href="https://portfolio-gyanu.vercel.app/" />
-  <title>Gyanu Mayank — Generative AI Engineer</title>
+  <title>Gyanu Mayank, Generative AI Engineer</title>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -37,8 +38,8 @@
   }
   </script>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2309090b'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='16' font-family='system-ui' font-weight='700' fill='%23fafafa'%3EG%3C/text%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="styles.css?v=4" />
-  <script src="script.js?v=4" defer></script>
+  <link rel="stylesheet" href="styles.css?v=5" />
+  <script src="script.js?v=5" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#top">Skip to content</a>
@@ -51,6 +52,7 @@
           <li><a href="#projects">Projects</a></li>
           <li><a href="#experience">Experience</a></li>
           <li><a href="#oss">Open source</a></li>
+          <li><a href="#agents">For agents</a></li>
           <li><a href="#about">About</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
@@ -131,6 +133,22 @@
         <ul id="oss-list"></ul>
       </details>
       <a class="external" href="https://github.com/search?q=is%3Apr+author%3Agyanu2507+is%3Amerged&amp;type=pullrequests">All merged pull requests</a>
+    </section>
+    <section id="agents" class="section split">
+      <h2>For agents</h2>
+      <div>
+        <p>This site is also an MCP server. Point any MCP client at it and it can read my projects, experience and open-source work as tools. No model runs on my side, and the only outside call is GitHub's public API.</p>
+        <div class="install">
+          <code id="install-cmd">claude mcp add --transport http gyanu https://portfolio-gyanu.vercel.app/api/mcp</code>
+          <button type="button" id="copy-cmd">Copy</button>
+        </div>
+        <div class="links"><a href="/llms.txt">llms.txt</a><a href="https://modelcontextprotocol.io/">What is MCP</a></div>
+        <div class="console" id="console">
+          <div class="console-head"><span>Live session with <code>/api/mcp</code></span><span id="console-state" role="status">Waiting</span></div>
+          <div class="tool-buttons" id="tool-buttons" aria-label="Call a tool"></div>
+          <ol class="trace" id="trace"></ol>
+        </div>
+      </div>
     </section>
     <section class="section split" id="about">
       <h2>About</h2>
