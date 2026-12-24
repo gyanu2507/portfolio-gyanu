@@ -64,10 +64,10 @@ test("tools/list names every tool and marks them read-only", async () => {
   }
 });
 
-test("list_projects returns the three featured projects", async () => {
+test("list_projects returns the four featured projects", async () => {
   const res = await call({ body: rpc("tools/call", { name: "list_projects", arguments: {} }) });
   const ids = toolText(res).map((p) => p.id);
-  assert.deepEqual(ids, ["brief-desk", "agent-eval-suite", "agent-grading-channels"]);
+  assert.deepEqual(ids, ["brief-desk", "agent-eval-suite", "rl-loophole", "agent-grading-channels"]);
   assert.deepEqual(res.payload.result.structuredContent.projects.map((p) => p.id), ids);
 });
 

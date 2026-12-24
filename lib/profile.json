@@ -47,6 +47,16 @@
       }
     },
     {
+      "id": "rl-loophole",
+      "name": "RL Loophole",
+      "area": "Research · Reinforcement learning",
+      "summary": "When does training teach an agent to cheat? Across 30 GRPO runs on a small model, the risk of failing the honest way set how fast it turned to a grader loophole, and length alone did not. My main prediction was wrong, and the report says so.",
+      "links": {
+        "code": "https://github.com/gyanu2507/rl-loophole",
+        "report": "https://github.com/gyanu2507/rl-loophole/blob/main/report.md"
+      }
+    },
+    {
       "id": "agent-grading-channels",
       "name": "Agent Grading Channels",
       "area": "Research · In progress",

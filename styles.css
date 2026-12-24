@@ -47,7 +47,7 @@ h3{font-size:1.4rem;margin-bottom:10px;letter-spacing:-.025em}
 .label{text-transform:uppercase;letter-spacing:.075em;font-size:.72rem}
 .section{padding:56px 0;border-top:1px solid var(--line)}
 .split{grid-template-columns:28% 1fr}
-.projects{grid-template-columns:repeat(3,1fr);gap:4%;margin:32px 0}
+.projects{grid-template-columns:repeat(2,1fr);gap:40px 5%;margin:32px 0}
 .projects article{display:flex;flex-direction:column;border-top:1px solid var(--line);padding-top:20px}
 .projects h3{margin:12px 0}
 .links{margin-top:22px}
