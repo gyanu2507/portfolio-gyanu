@@ -16,7 +16,7 @@ Or to one client:
 - [Brief Desk](https://github.com/gyanu2507/brief-desk): research assistant for GitHub activity and release notes. Fabricated-citation detection went from 10/32 to 32/32 across 48 synthetic drafts, with no false positives among 144 valid citations. [Live demo](https://brief-desk-psi.vercel.app/)
 - [Agent Evaluation Suite](https://github.com/gyanu2507/agent-eval-suite): four Python benchmarks that test whether an agent solves a task or exploits a shortcut in the grading rules. [Paper](https://github.com/gyanu2507/agent-eval-suite/blob/main/docs/paper/main.pdf) · [DOI](https://doi.org/10.5281/zenodo.23829461)
 - [RL Loophole](https://github.com/gyanu2507/rl-loophole): 30 GRPO runs on a small model, testing when training teaches an agent to use a grader loophole. The risk of failing the honest way set how fast it turned to cheating, and length alone did not. The main prediction failed. [Report](https://github.com/gyanu2507/rl-loophole/blob/main/report.md)
-- [Agent Grading Channels](https://github.com/gyanu2507/agent-grading-channels): in-progress study of how coding agents learn what a grader rewards.
+- [Agent Grading Channels](https://github.com/gyanu2507/agent-grading-channels): study of how coding agents learn what a grader rewards, using 579 recorded defects, 760 preregistered trials and two randomized studies. Across the two randomized studies, an "all pass" message made no measurable difference to how often agents finished within 90 seconds (+0.1 points, 95% interval -8.3 to +7.9). [Paper](https://github.com/gyanu2507/agent-grading-channels/blob/main/output/pdf/grading-channels.pdf)
 
 ## Open source
 

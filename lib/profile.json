@@ -59,10 +59,11 @@
     {
       "id": "agent-grading-channels",
       "name": "Agent Grading Channels",
-      "area": "Research · In progress",
-      "summary": "How do coding agents learn what a grader rewards? I'm studying 579 recorded defects across six task-building workflows, including cases where an agent can infer a scoring rule.",
+      "area": "Research · Preprint",
+      "summary": "I study how coding agents learn what a grader rewards, using 579 recorded defects, 760 preregistered trials and two randomized studies. Across the two randomized studies, an \"all pass\" message made no measurable difference to how often agents finished within 90 seconds (+0.1 points, 95% interval -8.3 to +7.9).",
       "links": {
         "study": "https://github.com/gyanu2507/agent-grading-channels",
+        "paper": "https://github.com/gyanu2507/agent-grading-channels/blob/main/output/pdf/grading-channels.pdf",
         "codebook": "https://github.com/gyanu2507/agent-grading-channels/blob/main/coding/codebook.md"
       }
     }
