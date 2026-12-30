@@ -25,6 +25,10 @@ Or to one client:
 - [AG-UI #2715](https://github.com/ag-ui-protocol/ag-ui/pull/2715): restored missing tool-call events when a suspended tool resumed
 - [asyncpg #1361](https://github.com/MagicStack/asyncpg/pull/1361): kept connection shutdown within its timeout while cancellation was pending
 
+## Certifications
+
+- [Claude Certified Architect - Foundations](https://www.credly.com/badges/5d4efd07-4c1a-45d9-9696-1363b075c140/public_url): Anthropic, December 2026
+
 ## Contact
 
 - Email: gyanumayank0@gmail.com

@@ -7,6 +7,9 @@
     "summary": "I build AI agents and the Python services behind them. At Accenture, I work on how agents share context, call tools and recover from failures.",
     "interests": "Applied AI, research engineering and backend roles, especially on teams building and evaluating agents.",
     "education": "B.Tech in computer science and engineering, NIT Patna, 2024, CGPA 8.25/10.",
+    "certifications": [
+      { "name": "Claude Certified Architect - Foundations", "issuer": "Anthropic", "issued": "December 2026", "expires": "December 2027", "url": "https://www.credly.com/badges/5d4efd07-4c1a-45d9-9696-1363b075c140/public_url" }
+    ],
     "competitive_programming": [
       "1,000+ problems on LeetCode (Knight)",
       "Specialist on Codeforces",
